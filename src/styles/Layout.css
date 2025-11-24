@@ -1,0 +1,368 @@
+/* src/styles/layout.css - GENEL UYGULAMA DÜZENİ VE GLOBAL DEĞİŞKENLER OLMADAN */
+
+/* -- Genel Uygulama Düzeni -- */
+.layout {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f0f2f5;
+    /* --color-bg-app */
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #333333;
+    /* --color-text-dark */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* -- Scrollbar Gizleme (Tüm scrollable alanlar için) -- */
+.server-sidebar,
+.main-sidebar,
+.main-content,
+.layout {
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE ve Edge */
+}
+
+.server-sidebar::-webkit-scrollbar,
+.main-sidebar::-webkit-scrollbar,
+.main-content::-webkit-scrollbar,
+.layout::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+/* -- Server Sidebar'ın Layout Konumlandırması -- */
+.server-sidebar {
+    width: 72px;
+    /* --sidebar-width-server */
+    flex-shrink: 0;
+    height: 100vh;
+}
+
+/* -- Main Sidebar -- */
+.main-sidebar {
+    width: 250px;
+    /* --sidebar-width-main */
+    background-color: #ffffff;
+    /* --color-bg-panel */
+    color: #666666;
+    /* --color-text-medium */
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+    /* --spacing-xl --spacing-lg */
+    border-right: 1px solid #e0e0e0;
+    /* --color-border-subtle */
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 1px 0 5px rgba(0, 0, 0, 0.08);
+    /* --color-shadow-light */
+    z-index: 1;
+}
+
+/* -- Main Area -- */
+.main-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f0f2f5;
+    /* --color-bg-app */
+}
+
+/* -- Header -- */
+.header {
+    flex-shrink: 0;
+    padding: 12px 24px;
+    /* --spacing-md --spacing-xxl */
+    border-bottom: 1px solid #e0e0e0;
+    /* --color-border-subtle */
+    background-color: #ffffff;
+    /* --color-bg-panel */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-weight: 500;
+    color: #333333;
+    /* --color-text-dark */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    /* --color-shadow-light */
+    z-index: 1;
+}
+
+/* -- Main Content -- */
+.main-content {
+    flex-grow: 1;
+    padding: 16px 24px;
+    /* --spacing-lg --spacing-xxl */
+    display: flex;
+    flex-direction: column;
+    background-color: #f0f2f5;
+    /* --color-bg-app */
+    overflow-y: auto;
+}
+
+/* -- Modal Overlay -- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    /* --color-overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    transition: opacity 0.2s ease-in-out;
+    /* --transition-duration --transition-timing */
+}
+
+/* -- Modal İçerik Stilleri (Genel) -- */
+.modal-content,
+.join-modal-content {
+    background: #ffffff;
+    /* --color-bg-modal */
+    padding: 24px;
+    /* --spacing-3xl */
+    border-radius: 8px;
+    /* --border-radius-md */
+    width: 450px;
+    /* --modal-width */
+    max-width: 90%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    /* --color-shadow-medium */
+    display: flex;
+    flex-direction: column;
+    color: #333333;
+    /* --color-text-dark */
+    animation: fadeInScale 0.3s ease-in-out forwards;
+    /* --transition-duration --transition-timing */
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Modal başlıkları */
+.modal-content h2,
+.join-modal-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+    /* --spacing-md */
+    color: #333333;
+    /* --color-text-dark */
+    text-align: center;
+}
+
+/* Açıklama metni */
+.modal-content p,
+.join-modal-content p {
+    font-size: 0.95rem;
+    color: #666666;
+    /* --color-text-medium */
+    margin-bottom: 16px;
+    /* --spacing-lg */
+    text-align: center;
+}
+
+/* Modal Content (Create Server) */
+.modal-content {
+    gap: 16px;
+    /* --spacing-lg */
+}
+
+/* Join Modal Content */
+.join-modal-content {
+    gap: 12px;
+    /* --spacing-md */
+}
+
+/* -- Input/Textarea Stilleri (Modallar İçin) -- */
+.modal-content input,
+.modal-content textarea,
+.modal-content select,
+.join-modal-content input {
+    width: 100%;
+    padding: 12px;
+    /* --spacing-md */
+    border-radius: 4px;
+    /* --border-radius-sm */
+    border: 1px solid #e0e0e0;
+    /* --color-border-subtle */
+    background-color: #f5f5f5;
+    /* --color-bg-input */
+    color: #333333;
+    /* --color-text-dark */
+    font-size: 1rem;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease-in-out,
+        /* --transition-duration --transition-timing */
+        box-shadow 0.2s ease-in-out;
+    /* --transition-duration --transition-timing */
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus,
+.join-modal-content input:focus {
+    border-color: #007bff;
+    /* --color-brand-primary */
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.modal-content textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.privacy-option label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.privacy-option input[type="checkbox"] {
+    width: 16px;
+    /* Genişliği ayarla */
+    height: 16px;
+    /* Yüksekliği ayarla */
+    margin-right: 8px;
+    /* Metinle arasındaki boşluğu ayarla */
+    cursor: pointer;
+}
+
+/* -- File Upload -- */
+.file-upload {
+    margin-top: 8px;
+    /* --spacing-sm */
+    text-align: left;
+}
+
+.upload-label {
+    display: flex;
+    align-items: center;
+    color: #36393f;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9rem;
+    gap: 4px;
+    /* --spacing-xs */
+    transition: color 0.2s ease-in-out;
+    /* --transition-duration --transition-timing */
+}
+
+.upload-label:hover {
+    color: #1d1f22;
+    /* --color-accent-yellow-hover */
+}
+
+/* -- Onboarding Join Button -- */
+.onboarding-join-btn {
+    background-color: #ffffff;
+    /* --color-bg-panel */
+    color: #36393f;
+    /* --color-accent-yellow */
+    border: 1px solid #1d1f22;
+    /* --color-accent-yellow */
+    padding: 12px 20px;
+    /* --spacing-md --spacing-xl */
+    border-radius: 4px;
+    /* --border-radius-sm */
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out,
+        /* --transition-duration --transition-timing */
+        color 0.2s ease-in-out,
+        /* --transition-duration --transition-timing */
+        border-color 0.2s ease-in-out;
+    /* --transition-duration --transition-timing */
+}
+
+.onboarding-join-btn:hover {
+    background-color: #e8e8e8;
+    /* --color-bg-hover-light */
+    border-color: #1d1f22;
+    /* --color-accent-yellow-hover */
+    color: #1d1f22;
+    /* --color-accent-yellow-hover */
+}
+
+/* -- Modal Butonları Konteyneri -- */
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    /* --spacing-md */
+    margin-top: 20px;
+    /* --spacing-xl */
+}
+
+/* -- Genel Buton Stilleri (Modal İçin) -- */
+.join-btn,
+.join-cancel-btn {
+    padding: 12px 20px;
+    /* --spacing-md --spacing-xl */
+    border-radius: 4px;
+    /* --border-radius-sm */
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out,
+        /* --transition-duration --transition-timing */
+        color 0.2s ease-in-out,
+        /* --transition-duration --transition-timing */
+        border-color 0.2s ease-in-out;
+    /* --transition-duration --transition-timing */
+    border: none;
+    min-width: 120px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* -- Join Butonu -- */
+.join-btn {
+    background-color: #36393f;
+    /* --color-accent-yellow */
+    color: #ffffff;
+    /* --color-text-white */
+}
+
+.join-btn:hover {
+    background-color: #1d1f22;
+    /* --color-accent-yellow-hover */
+    color: #ffffff;
+    /* --color-text-white */
+}
+
+/* -- Cancel Butonu -- */
+.join-cancel-btn {
+    background-color: transparent;
+    color: #666666;
+    /* --color-text-medium */
+    border: 1px solid #e0e0e0;
+    /* --color-border-subtle */
+}
+
+.join-cancel-btn:hover {
+    background-color: #e8e8e8;
+    /* --color-bg-hover-light */
+    color: #333333;
+    /* --color-text-dark */
+    border-color: #e0e0e0;
+    /* --color-border-subtle */
+}

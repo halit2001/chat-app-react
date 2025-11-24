@@ -1,0 +1,126 @@
+
+.main-sidebar .workspace-info {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-weight: 600;
+  font-size: 20px;
+  color: #2e384d;
+}
+
+.main-sidebar .navigation ul,
+.main-sidebar .channels ul,
+.main-sidebar .direct-messages ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 15px 0;
+}
+
+.main-sidebar .navigation ul li button,
+.main-sidebar .channels ul li button,
+.main-sidebar .direct-messages ul li button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  color: #555;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-sidebar .navigation ul li button:hover,
+.main-sidebar .channels ul li button:hover,
+.main-sidebar .direct-messages ul li button:hover {
+  background-color: #36393f;
+  color: white;
+}
+
+.main-sidebar .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #8e9297;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.main-sidebar .add-section-button {
+  background: transparent;
+  border: none;
+  color: #8e9297;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0 5px;
+  transition: color 0.2s ease;
+}
+
+.main-sidebar .add-section-button:hover {
+  color: #36393f;
+}
+
+.main-sidebar .direct-messages ul li button .user-icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #8e9297;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.main-sidebar .add-button {
+  margin-top: auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #8e9297;
+  font-size: 24px;
+  cursor: pointer;
+  width: 100%;
+  padding: 10px 0;
+  text-align: center;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main-sidebar .add-button:hover {
+  background-color: #36393f;
+  color: #e0ffe0;
+}
+
+
+.centered-loader {
+  display: flex;
+  justify-content: center; /* Yatayda ortalama */
+  align-items: center;    /* Dikeyde ortalama */
+  height: 100%;           /* Konteynerin yüksekliğini ayarlayın */
+}
+
+
+.loader {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-block;
+  border-top: 3px solid #36393f;
+  border-right: 3px solid transparent;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+} 

@@ -1,0 +1,107 @@
+/* Sayfanın tamamını kapsayan arka plan */
+.signup-wrapper {
+  display: flex;
+  justify-content: center; /* Ortaya hizala */
+  align-items: center; /* Dikey olarak ortala */
+  height: 100vh;
+  background-color: #e9ecef;
+}
+
+/* Ortadaki container */
+.signup-container {
+  background-color: #fff;
+  display: flex;
+  width: 800px; /* İdeal genişlik */
+  height: 500px; /* Form ve resim için yükseklik */
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Resmin olduğu kısım */
+.signup-image {
+  width: 50%;
+  background-image: url('../assets/pexels-mo-eid-1268975-8347501.jpg');
+  background-size: cover;
+  background-position: center;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+/* Formun olduğu kısım */
+.signup-form {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.signup-form h2 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #554d04;
+}
+
+.signup-form p {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  width: 100%;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  height: 40px; /* Sabit yükseklik */
+}
+.form-group input:focus {
+  outline: none;
+}
+
+.signup-form button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #675d05;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  box-sizing: border-box; 
+}
+
+.signup-form a {
+  color: #554d04;
+  text-decoration: none;
+}
+
+.signup-form a:hover {
+  color: #413a03;
+}
+
+.signup-form button:hover {
+  background-color: #554d04;
+}
+
+.signup-form button:disabled {
+  background-color: #ccc;
+  color: #666;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0; 
+  line-height: 1.2; 
+}

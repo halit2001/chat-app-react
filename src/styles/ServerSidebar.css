@@ -1,0 +1,140 @@
+/* src/styles/ServerSidebar.css - SADECE SERVER SIDEBAR VE İLGİLİ ÖĞELER İÇİN STİLLER */
+
+/* -- Server Sidebar Genel Stilleri -- */
+/* Layout.css'teki genel layout kurallarıyla (width, flex-shrink, height) birleşir. */
+.server-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0; /* --spacing-xl */
+    gap: 12px;       /* --spacing-md */
+    overflow-y: auto;
+    background-color: #ffffff; /* --color-bg-panel */
+    border-right: 1px solid #e0e0e0; /* --color-border-subtle */
+    box-shadow: 1px 0 5px rgba(0, 0, 0, 0.08); /* --color-shadow-light */
+    z-index: 2;
+}
+
+/* -- 'Add Server' Butonu Stilleri -- */
+.server-sidebar .add-server {
+    width: 48px; /* --icon-size */
+    height: 48px; /* --icon-size */
+    background-color: #f5f5f5; /* --color-bg-input */
+    color: #43b581; /* --color-brand-green */
+    font-size: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%; /* --border-radius-circle */
+    margin-top: 12px; /* --spacing-md */
+    transition: background-color 0.2s ease-in-out, /* --transition-duration --transition-timing */
+                border-radius 0.2s ease-in-out,   /* --transition-duration --transition-timing */
+                color 0.2s ease-in-out;           /* --transition-duration --transition-timing */
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.server-sidebar .add-server:hover {
+    background-color: #43b581; /* --color-brand-green */
+    color: #ffffff; /* --color-text-white */
+    border-radius: 25%; /* --border-radius-icon-hover */
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+}
+
+/* -- Sunucu İkonları Stilleri -- */
+.server-icon {
+    width: 48px; /* --icon-size */
+    height: 48px; /* --icon-size */
+    border-radius: 50%; /* --border-radius-circle */
+    background-color: #f5f5f5; /* --color-bg-input */
+    border: 1px solid #e0e0e0; /* --color-border-subtle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: #666666; /* --color-text-medium */
+    margin: 4px 0; /* --spacing-xs */
+    transition: background-color 0.2s ease-in-out, /* --transition-duration --transition-timing */
+                border-radius 0.2s ease-in-out,   /* --transition-duration --transition-timing */
+                color 0.2s ease-in-out;           /* --transition-duration --transition-timing */
+    cursor: pointer;
+    flex-shrink: 0;
+    user-select: none;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* --color-shadow-light */
+}
+
+.server-icon:hover {
+    background-color: #36393f; /* --color-accent-yellow (layout.css'ten alınır) */
+    border-radius: 25%; /* --border-radius-icon-hover */
+    color: #ffffff; /* --color-text-white */
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.15); /* --color-shadow-medium */
+    transform: translateY(-1px);
+}
+
+/* Seçili sunucu ikonu için özel stil */
+.server-icon.active {
+    border-radius: 25%; /* --border-radius-icon-hover */
+    background-color: #333333; /* --color-text-dark */
+    color: #ffffff; /* --color-text-white */
+    box-shadow: 0 0 0 2px #333333, /* 2px koyu gri dış border */
+                0 0px 5px rgba(0, 0, 0, 0.4); /* Hafif belirgin koyu gölge */
+    transform: scale(1.05); /* Seçili olduğunda hafif büyüme efekti */
+}
+
+.server-icon img {
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+.add-server {
+    width: 48px;
+    height: 48px;
+    background-color: #36393f; /* Button background */
+    border-radius: 50%; /* Circular button */
+    border: none;
+    color: #43b581; /* Green plus sign */
+    font-size: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-radius 0.2s ease;
+    position: relative; /* For the menu positioning */
+}
+
+.add-server:hover {
+    background-color: #43b581; /* Green on hover */
+    color: white;
+    border-radius: 30%; /* Slightly square on hover */
+}
+
+.add-server-menu {
+    position: absolute;
+    top: 40px; /* Adjust as needed to position below the button */
+    left: 80px; /* Adjust as needed to position next to the sidebar */
+    background-color: #2f3136; /* Darker background for menu */
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    z-index: 1001; /* Ensure menu is above other content */
+    min-width: 150px;
+    padding: 8px 0;
+}
+
+.menu-item {
+    padding: 8px 15px;
+    color: #dcddde;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu-item:hover {
+    background-color: #36393f; /* Slightly lighter on hover */
+    color: #ffffff;
+}
